@@ -1,16 +1,367 @@
-        /* Custom CSS (Bootstrap handles most styling) */
-        html {
-            scroll-behavior: smooth;
-        }
-        .hero {
-            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
-                        url('/Assests/inpt-T.jpg');
-            background-size: cover;
-            background-position: center;
-            height: 100vh;
-        }
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
 
+:root {
+    --bg-dark: #0f0c29;
+    --primary-red: #ff2a5f;
+    --primary-violet: #8e2de2;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-main: #f0f0f0;
+    --text-muted: #a0a0b0;
+}
 
-        .club-logo{
-            width: 50%;
-        }
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    overflow-x: hidden;
+    /* Add an ambient gradient background to support the dark theme */
+    background-image: radial-gradient(circle at top left, rgba(142, 45, 226, 0.05), transparent 40%),
+        radial-gradient(circle at bottom right, rgba(255, 42, 95, 0.05), transparent 40%);
+    background-attachment: fixed;
+}
+
+/* Typography Enhancements */
+.text-gradient {
+    background: linear-gradient(90deg, var(--primary-red), var(--primary-violet));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+}
+
+.text-muted {
+    color: var(--text-muted) !important;
+}
+
+/* Glassmorphism Elements */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+    color: var(--text-main);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(142, 45, 226, 0.5);
+    box-shadow: 0 15px 40px rgba(142, 45, 226, 0.2);
+}
+
+/* Custom Neon Buttons */
+.btn-neon {
+    background: transparent;
+    border: 2px solid var(--primary-red);
+    color: var(--text-main);
+    border-radius: 30px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(255, 42, 95, 0.2);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.btn-neon::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 100%;
+    background: var(--primary-red);
+    transition: all 0.4s ease;
+    z-index: -1;
+}
+
+.btn-neon:hover {
+    color: #fff;
+    box-shadow: 0 0 25px rgba(255, 42, 95, 0.6);
+    border-color: var(--primary-red);
+}
+
+.btn-neon:hover::before {
+    width: 100%;
+}
+
+.btn-neon-violet {
+    background: transparent;
+    border: 2px solid var(--primary-violet);
+    color: var(--text-main);
+    border-radius: 30px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(142, 45, 226, 0.2);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.btn-neon-violet::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-violet), #5a189a);
+    transition: all 0.4s ease;
+    z-index: -1;
+}
+
+.btn-neon-violet:hover {
+    color: #fff;
+    box-shadow: 0 0 25px rgba(142, 45, 226, 0.6);
+    border-color: var(--primary-violet);
+}
+
+.btn-neon-violet:hover::before {
+    width: 100%;
+}
+
+/* Navbar */
+.navbar {
+    background: rgba(15, 12, 41, 0.7) !important;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--glass-border);
+    transition: padding 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+    padding-top: 15px;
+    padding-bottom: 15px;
+}
+
+.navbar-scrolled {
+    background: var(--primary-red) !important;
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 20px rgba(255, 42, 95, 0.6) !important;
+}
+
+.nav-link {
+    color: var(--text-main) !important;
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--primary-red) !important;
+    text-shadow: 0 0 10px rgba(255, 42, 95, 0.5);
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(to bottom, rgba(15, 12, 41, 0.5), rgba(15, 12, 41, 1)),
+        url('../Assests/hero_background_1773152509871.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Sections */
+section {
+    position: relative;
+    z-index: 1;
+}
+
+/* Card Images */
+.card-img-top {
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    object-fit: cover;
+    height: 280px;
+    transition: transform 0.5s ease;
+}
+
+.glass-card:hover .card-img-top {
+    transform: scale(1.05);
+}
+
+.club-logo img {
+    border: 3px solid var(--primary-violet);
+    box-shadow: 0 0 40px rgba(142, 45, 226, 0.3);
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.club-logo img:hover {
+    transform: rotate(5deg) scale(1.02);
+    box-shadow: 0 0 60px rgba(142, 45, 226, 0.5);
+}
+
+/* Forms */
+.form-control {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-main) !important;
+    border-radius: 12px;
+    padding: 15px;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--primary-violet);
+    box-shadow: 0 0 20px rgba(142, 45, 226, 0.3);
+    color: white;
+}
+
+.form-control::placeholder {
+    color: var(--text-muted);
+}
+
+/* Back to Top */
+#backToTopBtn {
+    display: none;
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 1050;
+    /* Above modal overlays */
+    background: linear-gradient(135deg, var(--primary-violet), var(--primary-red));
+    color: white;
+    border: none;
+    cursor: pointer;
+    width: 55px;
+    height: 55px;
+    font-size: 24px;
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(255, 42, 95, 0.4);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+    text-align: center;
+    line-height: 55px;
+    /* Vertically centers the icon internally */
+}
+
+#backToTopBtn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 10px 30px rgba(255, 42, 95, 0.6);
+}
+
+/* Utility Animations */
+.blur-orb {
+    z-index: -1;
+    animation: float 10s infinite ease-in-out alternate;
+}
+
+@keyframes float {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    100% {
+        transform: translate(30px, -30px);
+    }
+}
+
+/* --- jQuery Feature Additions --- */
+
+/* Scroll Progress */
+#scroll-progress-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: transparent;
+    z-index: 1060;
+}
+
+#scroll-progress {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-red), var(--primary-violet));
+    width: 0%;
+}
+
+/* Modals & Overlays */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-box {
+    max-width: 500px;
+    width: 90%;
+    transform: scale(0.8);
+    transition: transform 0.3s ease;
+}
+
+#lock-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 12, 41, 0.95);
+    z-index: 1040;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+/* Light Mode Overrides */
+body.light-mode {
+    --bg-dark: #f8f9fa;
+    --text-main: #212529;
+    --text-muted: #6c757d;
+    --glass-bg: rgba(255, 255, 255, 0.8);
+    --glass-border: rgba(0, 0, 0, 0.1);
+}
+
+body.light-mode .hero {
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 1)),
+        url('../Assests/hero_background_1773152509871.png');
+    background-size: cover;
+    background-position: center;
+    color: var(--text-main) !important;
+}
+
+body.light-mode .text-white {
+    color: #212529 !important;
+}
+
+body.light-mode .navbar {
+    background: rgba(255, 255, 255, 0.95) !important;
+}
+
+body.light-mode .nav-link {
+    color: #212529 !important;
+}
+
+body.light-mode .glass-card {
+    background: rgba(255, 255, 255, 0.65);
+}
+
+/* Utility Classes for JS */
+.highlight-card {
+    border-color: var(--primary-red) !important;
+    box-shadow: 0 0 25px rgba(255, 42, 95, 0.5) !important;
+    transform: scale(1.02);
+}

@@ -1,217 +1,319 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <title>INPT Software Club</title>
+    <title>INPT GameLab Club</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <!-- Bootstrap CSS CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
-    <link href="/CSSFiles/indexCSS.css" rel="stylesheet">
+    <link href="../CSSFiles/indexCSS.css" rel="stylesheet">
+
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
 </head>
+
 <body>
 
-<!-- ================= NAVBAR ================= -->
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow">
-    <div class="container">
-        <a class="navbar-brand fw-bold" href="#">INPT Software Club</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
-                <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-                <li class="nav-item"><a class="nav-link" href="#activities">Activities</a></li>
-                <li class="nav-item"><a class="nav-link" href="#competitions">Competitions</a></li>
-                <li class="nav-item"><a class="nav-link" href="#team">Team</a></li>
-                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-            </ul>
+    <!-- Scroll Progress -->
+    <div id="scroll-progress-container">
+        <div id="scroll-progress"></div>
+    </div>
+
+    <!-- Announcement Banner -->
+    <div id="announcement-banner" class="text-center py-2 shadow-sm"
+        style="display: none; position: fixed; top: 0; width: 100%; z-index: 1050; background: linear-gradient(90deg, #ff2a5f, #8e2de2); color: white;">
+        <strong>Announcement:</strong> Welcome to the INPT GameLab! New events are coming up.
+        <button id="close-banner" class="btn-close btn-close-white float-end me-3" style="margin-top: 4px;"
+            aria-label="Close"></button>
+    </div>
+
+    <!-- Lock Overlay -->
+    <div id="lock-overlay" style="display: none;">
+        <div class="lock-content text-center glass-card p-5">
+            <i class="bi bi-lock-fill display-1 mb-3" style="color: #ff2a5f;"></i>
+            <h2>Content Locked</h2>
+            <p>Please log in or register to scroll further.</p>
+            <button class="btn btn-neon mt-3"
+                onclick="$('#lock-overlay').fadeOut(500); $('body').css('overflow', 'auto');">Unlock (Demo)</button>
         </div>
     </div>
-</nav>
 
-<!-- ================= HERO SECTION ================= -->
-<section id="home" class="hero d-flex align-items-center text-white text-center">
-    <div class="container">
-        <h1 class="display-4 fw-bold">Empowering Future Developers</h1>
-        <p class="lead">Learn software development, build real projects, and compete in national hackathons.</p>
-        <a href="joinUs.html" class="btn btn-primary btn-lg mt-3">Join Us</a>
-    </div>
-</section>
-
-<!-- ================= ABOUT ================= -->
-<section id="about" class="py-5">
-    <div class="container">
-        <div class="row align-items-center">
-            <div class="col-md-6 club-logo">
-                <img src="/Assests/club-logo-2.png"
-                     class="img-fluid rounded " alt="Club Image">
-            </div>
-            <div class="col-md-6">
-                <h2 class="fw-bold">About Our Club</h2>
-                <p>
-                    The INPT Software Club is dedicated to teaching modern software development technologies
-                    including web development, DevOps, cloud computing, and competitive programming.
-                </p>
-                <p>
-                    We organize workshops, internal training sessions, and national coding competitions.
-                </p>
-            </div>
+    <!-- Modal -->
+    <div id="custom-modal" class="modal-overlay" style="display: none;">
+        <div class="glass-card modal-box p-5 text-center position-relative">
+            <button class="btn-close btn-close-white position-absolute top-0 end-0 m-3" id="close-modal"></button>
+            <h2 class="text-gradient mb-3">Special Offer!</h2>
+            <p>Join the GameLab today and get exclusive access to our Unity assets library.</p>
+            <a href="joinUs.html" class="btn btn-neon-violet mt-3">Join Now</a>
         </div>
     </div>
-</section>
 
-<!-- ================= ACTIVITIES ================= -->
-<section id="activities" class="bg-light py-5">
-    <div class="container text-center">
-        <h2 class="fw-bold mb-4">Our Activities</h2>
-        <div class="row g-4">
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-normal d-flex align-items-center" href="#">
+                <img src="../Assests/media__1773152402497.png" alt="INPT Logo" height="40"
+                    class="me-2 rounded bg-white p-1">
+                <span class="text-white">INPT <span
+                        class="fw-black text-uppercase italic text-gradient">Gamelab</span></span> <i
+                    class="bi bi-cpu text-gradient ms-1"></i>
+            </a>
 
-            <div class="col-md-4">
-                <div class="card h-100 shadow-sm">
-                    <div class="card-body">
-                        <i class="bi bi-laptop display-5 text-primary"></i>
-                        <h5 class="card-title mt-3">Workshops</h5>
-                        <p class="card-text">Hands-on workshops on modern web technologies and frameworks.</p>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto fw-medium">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#activities">Activities</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#competitions">Competitions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#team">Team</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <button id="darkModeToggle" class="btn btn-outline-light btn-sm rounded-circle p-2">
+                            <i class="bi bi-moon-fill"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section id="home" class="hero d-flex align-items-center text-center">
+        <div class="container position-relative" style="z-index: 2;">
+            <h1 class="display-2 fw-bold text-uppercase tracking-tight mb-3" id="hero-title">
+                Level Up <span class="text-gradient">Your Skills</span>
+            </h1>
+
+            <p class="lead fs-3 mb-4 mx-auto text-light" style="max-width: 800px;">
+                Devenez créateur au lieu de simple joueur. Apprenez le Game Dev, bâtissez vos univers et rejoignez
+                l'élite du gaming à l'INPT.
+            </p>
+
+            <div class="d-flex justify-content-center gap-3 mt-4">
+                <a href="joinUs.html" class="btn btn-neon btn-lg px-5 py-3">
+                    <i class="bi bi-controller me-2"></i>Rejoindre le Lab
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section id="about" class="py-5 position-relative">
+        <!-- Glowing background orb -->
+        <div class="position-absolute rounded-circle blur-orb"
+            style="width: 300px; height: 300px; background: rgba(255, 42, 95, 0.2); filter: blur(100px); top: 10%; left: -5%;">
+        </div>
+
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 club-logo text-center mb-4 mb-md-0">
+                    <img src="../Assests/gamelab_icon.png" class="img-fluid rounded-circle" alt="Club Image"
+                        style="max-width: 300px;">
+                </div>
+                <div class="col-md-6">
+                    <h2 class="fw-bold mb-4">About <span class="text-gradient">Our Club</span></h2>
+                    <p class="text-muted fs-5">
+                        Le INPT GameLab est l'espace ultime où la passion du gaming rencontre l'expertise du
+                        développement. Notre mission est de rassembler les joueurs de l'école et de former les futurs
+                        créateurs de mondes virtuels.
+                    </p>
+                    <p class="text-muted fs-5">
+                        Nous nous concentrons sur l'apprentissage des technologies de pointe en Game Development,
+                        incluant le scripting en C#, l'utilisation de moteurs comme Unity, et les principes du Game
+                        Design. Que vous soyez un joueur compétitif ou un développeur en herbe, notre club est fait pour
+                        vous.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ACTIVITIES ================= -->
+    <section id="activities" class="py-5 position-relative">
+        <div class="container text-center">
+            <h2 class="fw-bold mb-4">Our <span class="text-gradient">Activities</span></h2>
+            <button id="toggleActivitiesBtn" class="btn btn-neon-violet mb-5">
+                <i class="bi bi-eye-slash me-2"></i>Hide/Show Activities
+            </button>
+            <div class="row g-4" id="activities-content">
+
+                <div class="col-md-4">
+                    <div class="glass-card h-100 p-4">
+                        <i class="bi bi-xbox display-4" style="color: var(--primary-red);"></i>
+                        <h4 class="fw-bold mt-4">Gaming</h4>
+                        <p class="text-muted mt-3">For being a part of our gaming community and enjoying various games.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="glass-card h-100 p-4">
+                        <i class="bi bi-window-split display-4" style="color: var(--primary-violet);"></i>
+                        <h4 class="fw-bold mt-4">Coding in C#</h4>
+                        <p class="text-muted mt-3">Weekly coding challenges and competitive programming practice.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="glass-card h-100 p-4">
+                        <i class="bi bi-wrench-adjustable display-4 text-white"></i>
+                        <h4 class="fw-bold mt-4">Game Development</h4>
+                        <p class="text-muted mt-3">Learn game design and development using modern tools and engines.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= COMPETITIONS ================= -->
+    <section id="competitions" class="py-5 position-relative">
+        <!-- Glowing background orb -->
+        <div class="position-absolute rounded-circle blur-orb"
+            style="width: 400px; height: 400px; background: rgba(142, 45, 226, 0.15); filter: blur(120px); top: 20%; right: -10%;">
+        </div>
+
+        <div class="container text-center">
+            <h2 class="fw-bold mb-4">Upcoming <span class="text-gradient">Competitions</span> 🇲🇦</h2>
+
+            <span class="badge rounded-pill bg-danger mb-5 p-2 px-3 shadow-sm fs-6">
+                <i class="bi bi-fire me-1"></i> Coming Soon
+            </span>
+
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="glass-card p-5" style="border-top: 4px solid var(--primary-red);">
+                        <h3 class="fw-bold mb-3">Morocco E-sport 2026 🏆</h3>
+                        <p class="text-muted fs-5 mb-4">
+                            The biggest national gaming competition. Join the best players in the Kingdom and fight
+                            for the grand prize pool!
+                        </p>
+                        <a href="https://esportsmaroc.com" target="_blank" class="btn btn-neon px-5 py-2">
+                            Register Now
+                        </a>
                     </div>
                 </div>
             </div>
-
-            <div class="col-md-4">
-                <div class="card h-100 shadow-sm">
-                    <div class="card-body">
-                        <i class="bi bi-code-slash display-5 text-success"></i>
-                        <h5 class="card-title mt-3">Coding Sessions</h5>
-                        <p class="card-text">Weekly coding challenges and competitive programming practice.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-4">
-                <div class="card h-100 shadow-sm">
-                    <div class="card-body">
-                        <i class="bi bi-trophy display-5 text-warning"></i>
-                        <h5 class="card-title mt-3">Hackathons</h5>
-                        <p class="card-text">Participation in national and international competitions.</p>
-                    </div>
-                </div>
-            </div>
-
         </div>
-    </div>
-</section>
+    </section>
 
-<!-- ================= COMPETITIONS ================= -->
-<section id="competitions" class="py-5">
-    <div class="container text-center">
-        <h2 class="fw-bold mb-4">Upcoming Competitions</h2>
+    <!-- ================= TEAM ================= -->
+    <section id="team" class="py-5">
+        <div class="container text-center">
+            <h2 class="fw-bold mb-5">Meet <span class="text-gradient">The Leaders</span></h2>
+            <div class="row g-4">
 
-        <div class="card shadow">
-            <div class="card-body">
-                <h5 class="card-title">ESPOIR 2026
-                    <span class="badge bg-danger">Coming Soon</span>
-                </h5>
-                <p class="card-text">Engineering Students' Projects for Open Innovation and Research</p>
-                <a href="#" class="btn btn-outline-primary">Register</a>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ================= TEAM ================= -->
-<section id="team" class="bg-light py-5">
-    <div class="container text-center">
-        <h2 class="fw-bold mb-4">Meet Our Team</h2>
-        <div class="row g-4">
-
-            <div class="col-md-4">
-                <div class="card shadow-sm">
-                    <img src="https://media.licdn.com/dms/image/v2/D4E03AQFxayF23lfsJg/profile-displayphoto-scale_400_400/B4EZmSJch_GUAg-/0/1759093574343?e=1773273600&v=beta&t=gBWL34ikL3jlz_HPtOGDClUMJsvnNPu5Fhxr9PlhflM" class="card-img-top" alt="President">
-                    <div class="card-body">
-                        <h5 class="card-title">Club President</h5>
-                        <p class="card-text">Hassan Farsi</p>
-                        <p class="card-text">Leads the club and manages major events.</p>
-                        <a href="#" class="btn btn-outline-dark btn-sm"><i class="bi bi-linkedin"></i></a>
+                <div class="col-md-4">
+                    <div class="glass-card h-100 overflow-hidden">
+                        <img src="../Assests/chamsy_pic.jpeg" class="card-img-top" alt="President"
+                            style="object-fit: contain; background-color: rgba(0,0,0,0.2);">
+                        <div class="p-4">
+                            <h5 class="fw-bold text-gradient">Club President</h5>
+                            <h4 class="text-white mb-3">Chamsy Ismail</h4>
+                            <p class="text-muted">Leads the club and manages major events.</p>
+                            <a href="https://www.linkedin.com/in/ismail-chamsy-9a6a44356/" target="_blank"
+                                class="btn btn-outline-light btn-sm rounded-circle p-2 mt-2"><i
+                                    class="bi bi-linkedin"></i></a>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="col-md-4">
-                <div class="card shadow-sm">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRuOC8Kksfk77KSoCEnHsKzCmoyA6l7zo4d8g&s" alt="Vice President">
-                    <div class="card-body">
-                        <h5 class="card-title">Vice President</h5>
-                        <p class="card-text">Gennaro Gattuso</p>
-                        <p class="card-text">Coordinates workshops and training sessions (not to play with).</p>
-                        <a href="#" class="btn btn-outline-dark btn-sm"><i class="bi bi-linkedin"></i></a>
+                <div class="col-md-4">
+                    <div class="glass-card h-100 overflow-hidden">
+                        <img src="https://static01.nyt.com/athletic/uploads/wp/2022/11/03142800/52464300548_77cbf958db_6k-scaled-e1667514253895.jpg"
+                            class="card-img-top" alt="Vice President">
+                        <div class="p-4">
+                            <h5 class="fw-bold text-gradient">Vice President</h5>
+                            <h4 class="text-white mb-3">Faker</h4>
+                            <p class="text-muted">Professional gamer who leads the gaming team.</p>
+                            <a href="https://lol.fandom.com/wiki/Faker" target="_blank"
+                                class="btn btn-outline-light btn-sm rounded-circle p-2 mt-2"><i
+                                    class="bi bi-linkedin"></i></a>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="col-md-4">
-                <div class="card shadow-sm">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScPBTQKo_DMcznUSygqtabaUeCgD-oReotyA&s" class="card-img-top" alt="Tech Lead">
-                    <div class="card-body">
-                        <h5 class="card-title">Tech Lead</h5>
-                        <p class="card-text">Arnold Schwarzenegger</p>
-                        <p class="card-text">Supervises technical projects and competitions.</p>
-                        <a href="#" class="btn btn-outline-dark btn-sm"><i class="bi bi-github"></i></a>
+                <div class="col-md-4">
+                    <div class="glass-card h-100 overflow-hidden">
+                        <img src="../Assests/team_avatar_2_1773152545790.png" class="card-img-top" alt="Tech Lead">
+                        <div class="p-4">
+                            <h5 class="fw-bold text-gradient">Tech Lead</h5>
+                            <h4 class="text-white mb-3">Linus Torvalds</h4>
+                            <p class="text-muted">Supervises technical projects and competitions.</p>
+                            <a href="https://github.com/torvalds?tab=overview&from=2026-03-01&to=2026-03-03"
+                                target="_blank" class="btn btn-outline-light btn-sm rounded-circle p-2 mt-2"><i
+                                    class="bi bi-github"></i></a>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-        </div>
-    </div>
-</section>
-
-<!-- ================= CONTACT ================= -->
-<section id="contact" class="py-5">
-    <div class="container">
-        <h2 class="fw-bold text-center mb-4">Contact Us</h2>
-        <div class="row justify-content-center">
-            <div class="col-md-8">
-                <form id="contactForm" class="needs-validation" novalidate>
-                    <div class="mb-3">
-                        <label class="form-label">Full Name</label>
-                        <input type="text" class="form-control" required>
-                        <div class="invalid-feedback">Please enter your name.</div>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Email</label>
-                        <input type="email" class="form-control" required>
-                        <div class="invalid-feedback">Please enter a valid email.</div>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Message</label>
-                        <textarea class="form-control" rows="4" required></textarea>
-                        <div class="invalid-feedback">Please write a message.</div>
-                    </div>
-                    <button type="submit" class="btn btn-primary">Send Message</button>
-                </form>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<!-- ================= FOOTER ================= -->
-<footer class="bg-dark text-white text-center py-3">
-    <div class="container">
-        <p class="mb-0">© 2026 INPT Software Club | Follow us on 
-            <a href="#" class="text-white ms-2"><i class="bi bi-facebook"></i></a>
-            <a href="#" class="text-white ms-2"><i class="bi bi-instagram"></i></a>
-            <a href="#" class="text-white ms-2"><i class="bi bi-linkedin"></i></a>
-        </p>
-    </div>
-</footer>
+    <!-- ================= CONTACT ================= -->
+    <section id="contact" class="py-5">
+        <div class="container">
+            <h2 class="display-5 fw-bold text-center mb-5"><span class="text-gradient">Contactez-nous</span></h2>
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="glass-card p-5">
+                        <form id="contactForm" class="needs-validation" novalidate>
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold text-white">Nom Complet</label>
+                                <input type="text" class="form-control form-control-lg" placeholder="Chamsy Ismail"
+                                    required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold text-white">Email</label>
+                                <input type="email" class="form-control form-control-lg" placeholder="name@gmail.com"
+                                    required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold text-white">Motivation</label>
+                                <textarea class="form-control" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-neon-violet btn-lg w-100 mt-3">Envoyer le
+                                message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-<!-- Bootstrap JS Bundle -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- ================= FOOTER ================= -->
+    <footer class="py-4 mt-5" style="border-top: 1px solid rgba(255,255,255,0.05); background: rgba(0,0,0,0.3);">
+        <div class="container text-center">
+            <p class="mb-0 text-muted">© 2026 INPT GameLab Club | Follow us on
+                <a href="https://www.facebook.com" target="_blank" class="text-white ms-2"><i
+                        class="bi bi-facebook"></i></a>
+                <a href="https://www.instagram.com" target="_blank" class="text-white ms-2"><i
+                        class="bi bi-instagram"></i></a>
+                <a href="https://www.linkedin.com/in/ismail-chamsy-9a6a44356/" target="_blank"
+                    class="text-white ms-2"><i class="bi bi-linkedin"></i></a>
+            </p>
+        </div>
+    </footer>
 
-<script src="/JSFiles/indexJS.js"></script>
+    <!-- Back to Top Button -->
+    <button id="backToTopBtn" class="rounded-circle" title="Go to top">
+        <i class="bi bi-chevron-up"></i>
+    </button>
 
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="../JSFiles/indexJS.js"></script>
 
 </body>
+
 </html>
